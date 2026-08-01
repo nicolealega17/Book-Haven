@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Book Haven</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="magic-background" aria-hidden="true">
+        <span class="magic-sparkle sparkle-one">✦</span>
+        <span class="magic-sparkle sparkle-two">·</span>
+        <span class="magic-sparkle sparkle-three">✧</span>
+        <span class="magic-sparkle sparkle-four">✦</span>
+        <span class="magic-sparkle sparkle-five">·</span>
+        <span class="magic-sparkle sparkle-six">✧</span>
+        <span class="magic-sparkle sparkle-seven">✦</span>
+        <span class="magic-sparkle sparkle-eight">·</span>
+        <span class="magic-sparkle sparkle-nine">✧</span>
+        <span class="magic-sparkle sparkle-ten">✦</span>
+        <span class="magic-sparkle sparkle-eleven">·</span>
+        <span class="magic-sparkle sparkle-twelve">✧</span>
+      </div>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">BH</div>
+
+        <div>
+          <h1>Book Haven</h1>
+          <p>Your reading companion</p>
+        </div>
+      </div>
+
+      <nav class="navigation">
+
+        <button class="nav-button active" data-page="dashboard">
+          <span>⌂</span>
+          Dashboard
+        </button>
+
+        <button class="nav-button" data-page="bookshelf">
+          <span>▤</span>
+          Bookshelf
+        </button>
+
+        <button class="nav-button" data-page="reading-room">
+            <span>📖</span>
+            Reading Room
+          </button>
+
+        <button class="nav-button" data-page="reading">
+          <span>◷</span>
+          Reading Session
+        </button>
+
+        <button class="nav-button" data-page="quotes">
+          <span>❝</span>
+          Quote Vault
+        </button>
+
+        <button class="nav-button" data-page="roulette">
+          <span>✦</span>
+          TBR Roulette
+        </button>
+
+        <button class="nav-button" data-page="recommendations">
+          <span>☾</span>
+          Mood Finder
+        </button>
+
+        <button class="nav-button" data-page="profile">
+          <span>♙</span>
+          Reading Profile
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Current level</p>
+
+        <strong id="sidebar-level-name">
+          Novice Reader
+        </strong>
+
+        <div class="level-bar">
+          <div
+            class="level-progress"
+            id="sidebar-level-progress"
+          ></div>
+        </div>
+
+        <small id="sidebar-xp">
+          0 / 500 XP
+        </small>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <div>
+          <p class="eyebrow">
+            Welcome to your library
+          </p>
+
+          <h2 id="page-title">
+            Dashboard
+          </h2>
+        </div>
+
+        <div class="topbar-actions">
+
+                <div class="theme-control">
+            
+                    <label for="theme-selector">
+                        Season
+                    </label>
+            
+                    <select id="theme-selector">
+                        <option value="auto">Auto</option>
+                        <option value="classic">Classic</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                    </select>
+            
+                </div>
+            
+                <button
+                    class="secondary-button"
+                    id="ambience-button"
+                >
+                    ☾ Ambience
+                </button>
+            
+                <button
+                    class="primary-button"
+                    id="add-book-button"
+                >
+                    + Add Book
+                </button>
+            
+            </div>
+
+      </header>
+
+      <!-- DASHBOARD -->
+
+      <section
+        class="page active-page"
+        id="dashboard-page"
+      >
+
+        <div class="welcome-banner">
+
+          <div class="welcome-copy">
+
+            <p class="eyebrow">
+              Your next chapter awaits
+            </p>
+
+            <h3>
+              Make time for the stories you love.
+            </h3>
+
+            <p>
+              Track your books, build a reading streak,
+              and create your own cozy digital library.
+            </p>
+
+            <button
+              class="banner-button"
+              data-go-to="reading"
+            >
+              Start Reading
+            </button>
+
+          </div>
+
+          <div class="book-decoration">
+            <div class="decorative-book book-one"></div>
+            <div class="decorative-book book-two"></div>
+            <div class="decorative-book book-three"></div>
+          </div>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-icon">▤</span>
+            <p>Books Completed</p>
+            <strong id="completed-books-stat">0</strong>
+            <small>Your finished adventures</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">◇</span>
+            <p>Total Pages Read</p>
+            <strong id="pages-read-stat">0</strong>
+            <small>Pages explored</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">◷</span>
+            <p>Reading Time</p>
+            <strong id="reading-time-stat">0m</strong>
+            <small>Total focused time</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">♨</span>
+            <p>Current Streak</p>
+            <strong id="streak-stat">0 days</strong>
+            <small>Keep the habit alive</small>
+          </article>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="panel current-book-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <p class="eyebrow">
+                  Currently reading
+                </p>
+
+                <h3>Your Current Book</h3>
+              </div>
+
+              <button
+                class="text-button"
+                data-go-to="bookshelf"
+              >
+                View shelf
+              </button>
+
+            </div>
+
+            <div id="current-book-display"></div>
+
+          </article>
+
+          <article class="panel daily-goal-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <p class="eyebrow">
+                  Daily goal
+                </p>
+
+                <h3>Today's Progress</h3>
+              </div>
+
+            </div>
+
+            <div class="goal-circle" id="goal-circle">
+              <div>
+                <strong id="daily-pages">0</strong>
+                <span>of 30 pages</span>
+              </div>
+            </div>
+
+            <p class="goal-message" id="goal-message">
+              Start a reading session to make progress.
+            </p>
+
+          </article>
+
+        </div>
+
+        <article class="panel recent-books-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <p class="eyebrow">
+                Your collection
+              </p>
+
+              <h3>Recently Added</h3>
+            </div>
+
+            <button
+              class="text-button"
+              data-go-to="bookshelf"
+            >
+              Open Bookshelf
+            </button>
+
+          </div>
+
+          <div id="recent-books"></div>
+
+        </article>
+
+      </section>
+
+      <!-- BOOKSHELF -->
+
+      <section
+        class="page"
+        id="bookshelf-page"
+      >
+
+        <div class="bookshelf-toolbar">
+
+          <div class="search-box">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="book-search"
+              placeholder="Search books or authors..."
+            >
+          </div>
+
+          <select id="status-filter">
+            <option value="all">All Books</option>
+            <option value="currently-reading">
+              Currently Reading
+            </option>
+            <option value="want-to-read">
+              Want to Read
+            </option>
+            <option value="completed">Completed</option>
+            <option value="paused">Paused</option>
+          </select>
+
+          <select id="sort-books">
+            <option value="newest">
+              Recently Added
+            </option>
+            <option value="title">Title A–Z</option>
+            <option value="author">Author A–Z</option>
+            <option value="progress">
+              Highest Progress
+            </option>
+          </select>
+
+        </div>
+
+        <div class="shelf-summary">
+
+          <div>
+            <p class="eyebrow">
+              Personal collection
+            </p>
+
+            <h3>Your Digital Bookshelf</h3>
+
+            <p id="bookshelf-summary-text">
+              Your library is ready for its first book.
+            </p>
+          </div>
+
+          <button class="primary-button open-add-book">
+            + Add New Book
+          </button>
+
+        </div>
+
+        <div
+          class="bookshelf-grid"
+          id="bookshelf-grid"
+        ></div>
+
+      </section>
+
+      <!-- READING ROOM -->
+
+<section
+class="page"
+id="reading-room-page"
+>
+
+<div class="reading-room-hero">
+
+  <div class="reading-room-copy">
+
+    <p class="eyebrow">
+      Your immersive library
+    </p>
+
+    <h3>Welcome to the Reading Room</h3>
+
+    <p>
+      Open an EPUB, settle into the current season,
+      and enjoy your chosen ambience while you read.
+    </p>
+
+    <div class="reading-room-actions">
+
+      <label
+        class="primary-button epub-upload-label"
+        for="epub-file-input"
+      >
+        + Upload EPUB
+      </label>
+
+      <input
+        type="file"
+        id="epub-file-input"
+        accept=".epub,application/epub+zip"
+      >
+
+      <button
+        class="secondary-button"
+        id="reading-room-ambience-button"
+        type="button"
+      >
+        ☾ Open Ambience
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    class="reading-room-season-card"
+    id="reading-room-season-card"
+  >
+
+    <span
+      class="reading-room-season-icon"
+      id="reading-room-season-icon"
+    >
+      ✦
+    </span>
+
+    <p>Current atmosphere</p>
+
+    <strong id="reading-room-season-name">
+      Classic Book Haven
+    </strong>
+
+    <small>
+      Your selected theme will remain active while reading.
+    </small>
+
+  </div>
+
+</div>
+
+<div class="reading-room-layout">
+
+  <article class="panel reading-room-library-panel">
+
+    <div class="panel-heading">
+
+      <div>
+
+        <p class="eyebrow">
+          Currently available
+        </p>
+
+        <h3>Your EPUB Library</h3>
+
+      </div>
+
+    </div>
+
+    <div
+      class="reading-room-empty-state"
+      id="reading-room-empty-state"
+    >
+
+      <span>📖</span>
+
+      <h4>No EPUB uploaded yet</h4>
+
+      <p>
+        Upload an EPUB file from your device to begin
+        reading inside Book Haven.
+      </p>
+
+      <label
+        class="secondary-button epub-upload-label"
+        for="epub-file-input"
+      >
+        Choose an EPUB
+      </label>
+
+    </div>
+
+    <div
+      class="reading-room-book-list hidden"
+      id="reading-room-book-list"
+    ></div>
+
+  </article>
+
+  <aside class="reading-room-side-column">
+
+    <article class="panel">
+
+      <p class="eyebrow">
+        Reader features
+      </p>
+
+      <h3>Inside the Room</h3>
+
+      <div class="reading-room-feature">
+        <span>01</span>
+        <p>Read EPUB files directly in Book Haven.</p>
+      </div>
+
+      <div class="reading-room-feature">
+        <span>02</span>
+        <p>Keep seasonal themes active while reading.</p>
+      </div>
+
+      <div class="reading-room-feature">
+        <span>03</span>
+        <p>Continue playing ambience sounds in the background.</p>
+      </div>
+
+      <div class="reading-room-feature">
+        <span>04</span>
+        <p>Customize fonts, spacing, colors, and page width.</p>
+      </div>
+
+    </article>
+
+    <article class="panel reading-room-status-panel">
+
+      <p class="eyebrow">
+        Reader status
+      </p>
+
+      <h3>Not Reading Yet</h3>
+
+      <p id="reading-room-status-text">
+        Upload an EPUB to prepare your first reading session.
+      </p>
+
+    </article>
+
+  </aside>
+
+</div>
+
+</section>
+
+<!-- EPUB READER VIEW -->
+
+<div
+  class="epub-reader-view hidden"
+  id="epub-reader-view"
+>
+
+  <div class="epub-reader-toolbar">
+
+    <div class="epub-reader-book-info">
+
+      <p class="eyebrow">
+        Now reading
+      </p>
+
+      <h3 id="epub-reader-title">
+        Uploaded Book
+      </h3>
+
+      <p id="epub-reader-chapter">
+        Preparing your book...
+      </p>
+
+    </div>
+
+    <div class="epub-reader-toolbar-actions">
+
+      <button
+        class="secondary-button"
+        id="epub-toc-button"
+        type="button"
+      >
+        ☰ Contents
+      </button>
+
+      <button
+        class="secondary-button"
+        id="epub-settings-button"
+        type="button"
+      >
+        Aa Reader
+      </button>
+
+      <button
+        class="secondary-button"
+        id="epub-reader-ambience-button"
+        type="button"
+      >
+        ☾ Ambience
+      </button>
+
+      <button
+        class="danger-button"
+        id="close-epub-reader-button"
+        type="button"
+      >
+        Close Book
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="epub-reader-shell">
+
+    <aside
+      class="epub-reader-panel hidden"
+      id="epub-toc-panel"
+    >
+
+      <div class="epub-panel-heading">
+
+        <h4>Table of Contents</h4>
+
+        <button
+          class="epub-panel-close"
+          id="close-epub-toc-button"
+          type="button"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div id="epub-toc-list"></div>
+
+    </aside>
+
+    <main class="epub-page-area">
+
+      <div
+        class="epub-render-area"
+        id="epub-render-area"
+      >
+
+        <div
+          class="epub-loading-state"
+          id="epub-loading-state"
+        >
+          <span>✦</span>
+
+          <h4>Opening your book</h4>
+
+          <p>
+            Book Haven is preparing your EPUB.
+          </p>
+        </div>
+
+      </div>
+
+    </main>
+
+    <aside
+      class="epub-reader-panel epub-settings-panel hidden"
+      id="epub-settings-panel"
+    >
+
+      <div class="epub-panel-heading">
+
+        <h4>Reader Appearance</h4>
+
+        <button
+          class="epub-panel-close"
+          id="close-epub-settings-button"
+          type="button"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div class="epub-setting-group">
+
+        <label for="epub-font-size">
+          Font Size
+        </label>
+
+        <input
+          type="range"
+          id="epub-font-size"
+          min="80"
+          max="180"
+          value="110"
+        >
+
+        <span id="epub-font-size-value">
+          110%
+        </span>
+
+      </div>
+
+      <div class="epub-setting-group">
+
+        <label for="epub-line-height">
+          Line Spacing
+        </label>
+
+        <input
+          type="range"
+          id="epub-line-height"
+          min="130"
+          max="220"
+          value="170"
+        >
+
+        <span id="epub-line-height-value">
+          1.7
+        </span>
+
+      </div>
+
+      <div class="epub-setting-group">
+
+        <label for="epub-reader-theme">
+          Page Style
+        </label>
+
+        <select id="epub-reader-theme">
+          <option value="seasonal">
+            Seasonal
+          </option>
+
+          <option value="light">
+            Light
+          </option>
+
+          <option value="sepia">
+            Sepia
+          </option>
+
+          <option value="dark">
+            Dark
+          </option>
+        </select>
+
+      </div>
+
+      <div class="epub-setting-group">
+
+        <label for="epub-page-width">
+          Page Width
+        </label>
+
+        <select id="epub-page-width">
+          <option value="narrow">
+            Narrow
+          </option>
+
+          <option value="medium" selected>
+            Medium
+          </option>
+
+          <option value="wide">
+            Wide
+          </option>
+        </select>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- EPUB READING SESSION BAR -->
+
+<div
+class="epub-session-bar"
+id="epub-session-bar"
+>
+
+<div class="epub-session-book">
+
+  <div>
+
+    <p class="eyebrow">
+      Reading session
+    </p>
+
+    <label for="epub-session-book-select">
+      Link this EPUB to your Bookshelf
+    </label>
+
+  </div>
+
+  <select id="epub-session-book-select">
+
+    <option value="">
+      Select a currently reading book
+    </option>
+
+  </select>
+
+</div>
+
+<div class="epub-session-timer">
+
+  <span>Session Time</span>
+
+  <strong id="epub-session-timer-display">
+    00:00:00
+  </strong>
+
+</div>
+
+<div class="epub-session-controls">
+
+  <button
+    class="primary-button"
+    id="epub-start-session-button"
+    type="button"
+  >
+    Start Session
+  </button>
+
+  <button
+    class="secondary-button"
+    id="epub-pause-session-button"
+    type="button"
+    disabled
+  >
+    Pause
+  </button>
+
+  <button
+    class="secondary-button"
+    id="epub-finish-session-button"
+    type="button"
+    disabled
+  >
+    Finish
+  </button>
+
+</div>
+
+<p
+  class="epub-session-message"
+  id="epub-session-message"
+>
+  Select a Bookshelf entry to track time, progress, XP, and streaks.
+</p>
+
+</div>
+
+  <div class="epub-reader-footer">
+
+    <button
+      class="secondary-button"
+      id="epub-previous-button"
+      type="button"
+    >
+      ‹ Previous
+    </button>
+
+    <div class="epub-reader-progress">
+
+      <span id="epub-progress-text">
+        0% completed
+      </span>
+
+      <div class="progress-track">
+
+        <div
+          class="progress-fill"
+          id="epub-progress-fill"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <button
+      class="primary-button"
+      id="epub-next-button"
+      type="button"
+    >
+      Next ›
+    </button>
+
+  </div>
+
+</div>
+
+      <!-- READING SESSION -->
+
+      <section
+        class="page"
+        id="reading-page"
+      >
+
+        <div class="reading-layout">
+
+          <article class="panel reading-session-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <p class="eyebrow">
+                  Focus mode
+                </p>
+
+                <h3>Reading Session</h3>
+              </div>
+
+              <span
+                class="session-status"
+                id="session-status"
+              >
+                Ready
+              </span>
+
+            </div>
+
+            <div class="reading-book-selector">
+
+              <label for="reading-book-select">
+                Choose a book
+              </label>
+
+              <select id="reading-book-select">
+                <option value="">
+                  Select a currently reading book
+                </option>
+              </select>
+
+            </div>
+
+            <div
+              class="selected-reading-book"
+              id="selected-reading-book"
+            >
+
+              <div class="empty-reading-selection">
+                <span>▤</span>
+
+                <h4>Select a book to begin</h4>
+
+                <p>
+                  Books marked as Currently Reading
+                  will appear in the list above.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="timer-display" id="timer-display">
+              00:00:00
+            </div>
+
+            <div class="timer-buttons">
+
+              <button
+                class="primary-button"
+                id="start-session-button"
+                type="button"
+              >
+                Start Session
+              </button>
+
+              <button
+                class="secondary-button"
+                id="pause-session-button"
+                type="button"
+                disabled
+              >
+                Pause
+              </button>
+
+              <button
+                class="secondary-button"
+                id="finish-session-button"
+                type="button"
+                disabled
+              >
+                Finish Session
+              </button>
+
+            </div>
+
+            <p
+              class="timer-helper"
+              id="timer-helper"
+            >
+              Select a book before starting your timer.
+            </p>
+
+          </article>
+
+          <aside class="reading-side-column">
+
+            <article class="panel session-tips-panel">
+
+              <p class="eyebrow">
+                Before you begin
+              </p>
+
+              <h3>Reading Tips</h3>
+
+              <div class="reading-tip">
+                <span>01</span>
+                <p>Choose a comfortable reading spot.</p>
+              </div>
+
+              <div class="reading-tip">
+                <span>02</span>
+                <p>Silence unnecessary notifications.</p>
+              </div>
+
+              <div class="reading-tip">
+                <span>03</span>
+                <p>Record your final page when finished.</p>
+              </div>
+
+            </article>
+
+            <article class="panel today-session-panel">
+
+              <p class="eyebrow">
+                Today
+              </p>
+
+              <h3>Session Summary</h3>
+
+              <div class="session-mini-stat">
+                <span>Pages Read</span>
+                <strong id="today-session-pages">0</strong>
+              </div>
+
+              <div class="session-mini-stat">
+                <span>Reading Time</span>
+                <strong id="today-session-time">0m</strong>
+              </div>
+
+              <div class="session-mini-stat">
+                <span>Sessions</span>
+                <strong id="today-session-count">0</strong>
+              </div>
+
+            </article>
+
+          </aside>
+
+        </div>
+
+        <article class="panel session-history-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <p class="eyebrow">
+                Recent activity
+              </p>
+
+              <h3>Reading History</h3>
+            </div>
+
+          </div>
+
+          <div id="session-history"></div>
+
+        </article>
+
+      </section>
+
+      <!-- PLACEHOLDER PAGES -->
+
+      <section class="page" id="quotes-page">
+
+        <div class="quote-vault-header">
+      
+          <div>
+            <p class="eyebrow">
+              Memorable passages
+            </p>
+      
+            <h3>Your Quote Vault</h3>
+      
+            <p>
+              Save the lines, lessons, and moments
+              you never want to forget.
+            </p>
+          </div>
+      
+          <button
+            class="primary-button"
+            id="add-quote-button"
+            type="button"
+          >
+            + Add Quote
+          </button>
+      
+        </div>
+      
+        <div class="quote-toolbar">
+      
+          <div class="search-box">
+      
+            <span>⌕</span>
+      
+            <input
+              type="search"
+              id="quote-search"
+              placeholder="Search quotes, books, authors, or tags..."
+            >
+      
+          </div>
+      
+          <select id="quote-book-filter">
+      
+            <option value="all">
+              All Books
+            </option>
+      
+          </select>
+      
+          <select id="quote-favorite-filter">
+      
+            <option value="all">
+              All Quotes
+            </option>
+      
+            <option value="favorites">
+              Favorites Only
+            </option>
+      
+          </select>
+      
+        </div>
+      
+        <div class="quote-summary-grid">
+      
+          <article class="quote-summary-card">
+            <span>❝</span>
+            <strong id="quote-total-stat">0</strong>
+            <p>Total Quotes</p>
+          </article>
+      
+          <article class="quote-summary-card">
+            <span>♥</span>
+            <strong id="quote-favorite-stat">0</strong>
+            <p>Favorite Quotes</p>
+          </article>
+      
+          <article class="quote-summary-card">
+            <span>▤</span>
+            <strong id="quote-book-stat">0</strong>
+            <p>Books Quoted</p>
+          </article>
+      
+        </div>
+      
+        <div
+          class="quote-grid"
+          id="quote-grid"
+        ></div>
+      
+      </section>
+
+      <section class="page" id="roulette-page">
+
+        <div class="roulette-header">
+      
+          <div>
+            <p class="eyebrow">
+              Can't decide what to read?
+            </p>
+      
+            <h3>TBR Roulette</h3>
+      
+            <p>
+              Let Book Haven choose a title from your
+              Want to Read shelf.
+            </p>
+          </div>
+      
+          <div class="roulette-count">
+      
+            <span>Eligible books</span>
+      
+            <strong id="roulette-book-count">
+              0
+            </strong>
+      
+          </div>
+      
+        </div>
+      
+        <div class="roulette-layout">
+      
+          <article class="panel roulette-main-panel">
+      
+            <div
+              class="roulette-stage"
+              id="roulette-stage"
+            >
+      
+              <div
+                class="roulette-empty"
+                id="roulette-empty"
+              >
+      
+                <span>✦</span>
+      
+                <h4>Your next story is waiting</h4>
+      
+                <p>
+                  Add books to your Want to Read shelf,
+                  then spin the roulette.
+                </p>
+      
+              </div>
+      
+              <div
+                class="roulette-result hidden"
+                id="roulette-result"
+              >
+      
+                <div
+                  class="roulette-book-cover"
+                  id="roulette-book-cover"
+                ></div>
+      
+                <div class="roulette-book-details">
+      
+                  <p class="eyebrow">
+                    The roulette chose
+                  </p>
+      
+                  <h4 id="roulette-book-title">
+                    Selected Book
+                  </h4>
+      
+                  <p
+                    class="roulette-book-author"
+                    id="roulette-book-author"
+                  >
+                    Author
+                  </p>
+      
+                  <div class="roulette-book-meta">
+      
+                    <span id="roulette-book-genre">
+                      Genre
+                    </span>
+      
+                    <span id="roulette-book-pages">
+                      0 pages
+                    </span>
+      
+                  </div>
+      
+                  <p
+                    class="roulette-message"
+                    id="roulette-message"
+                  >
+                    Perhaps this is the story you need today.
+                  </p>
+      
+                </div>
+      
+              </div>
+      
+            </div>
+      
+            <div class="roulette-controls">
+      
+              <button
+                class="primary-button roulette-spin-button"
+                id="spin-roulette-button"
+                type="button"
+              >
+                ✦ Spin the Roulette
+              </button>
+      
+              <button
+                class="secondary-button"
+                id="spin-again-button"
+                type="button"
+                disabled
+              >
+                Spin Again
+              </button>
+      
+              <button
+                class="secondary-button"
+                id="start-roulette-book-button"
+                type="button"
+                disabled
+              >
+                Start Reading
+              </button>
+      
+            </div>
+      
+            <p
+              class="roulette-helper"
+              id="roulette-helper"
+            >
+              Only books marked Want to Read are included.
+            </p>
+      
+          </article>
+      
+          <aside class="roulette-side-column">
+      
+            <article class="panel roulette-info-panel">
+      
+              <p class="eyebrow">
+                How it works
+              </p>
+      
+              <h3>Leave It to Chance</h3>
+      
+              <div class="roulette-step">
+      
+                <span>01</span>
+      
+                <div>
+                  <strong>Build your TBR</strong>
+      
+                  <p>
+                    Mark books as Want to Read
+                    on your bookshelf.
+                  </p>
+                </div>
+      
+              </div>
+      
+              <div class="roulette-step">
+      
+                <span>02</span>
+      
+                <div>
+                  <strong>Spin the roulette</strong>
+      
+                  <p>
+                    Book Haven randomly selects
+                    one eligible title.
+                  </p>
+                </div>
+      
+              </div>
+      
+              <div class="roulette-step">
+      
+                <span>03</span>
+      
+                <div>
+                  <strong>Begin the journey</strong>
+      
+                  <p>
+                    Start the selected book or
+                    spin again.
+                  </p>
+                </div>
+      
+              </div>
+      
+            </article>
+      
+            <article class="panel roulette-pool-panel">
+      
+              <p class="eyebrow">
+                Current pool
+              </p>
+      
+              <h3>Want to Read</h3>
+      
+              <div
+                class="roulette-pool-list"
+                id="roulette-pool-list"
+              ></div>
+      
+            </article>
+      
+          </aside>
+      
+        </div>
+      
+      </section>
+
+      <section
+      class="page"
+      id="recommendations-page"
+    >
+    
+      <div class="mood-finder-header">
+    
+        <div>
+          <p class="eyebrow">
+            Find your next story
+          </p>
+    
+          <h3>What Are You in the Mood For?</h3>
+    
+          <p>
+            Choose how you want your next book
+            to make you feel.
+          </p>
+        </div>
+    
+        <div class="mood-header-decoration">
+          <span>☾</span>
+          <span>✦</span>
+          <span>❦</span>
+        </div>
+    
+      </div>
+    
+      <div
+        class="mood-options-grid"
+        id="mood-options-grid"
+      >
+    
+        <button
+          class="mood-option"
+          data-mood="cozy"
+          type="button"
+        >
+          <span class="mood-icon">☕</span>
+          <strong>Cozy</strong>
+          <small>Warm, comforting, and gentle</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="emotional"
+          type="button"
+        >
+          <span class="mood-icon">♡</span>
+          <strong>Emotional</strong>
+          <small>Heartfelt stories that stay with you</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="epic-fantasy"
+          type="button"
+        >
+          <span class="mood-icon">⚔</span>
+          <strong>Epic Fantasy</strong>
+          <small>Large worlds and legendary quests</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="mystery"
+          type="button"
+        >
+          <span class="mood-icon">⌕</span>
+          <strong>Mystery</strong>
+          <small>Secrets, puzzles, and suspense</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="romance"
+          type="button"
+        >
+          <span class="mood-icon">❦</span>
+          <strong>Romance</strong>
+          <small>Love stories worth getting lost in</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="rainy-day"
+          type="button"
+        >
+          <span class="mood-icon">☂</span>
+          <strong>Rainy Day</strong>
+          <small>Atmospheric and immersive reads</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="dark-academia"
+          type="button"
+        >
+          <span class="mood-icon">♜</span>
+          <strong>Dark Academia</strong>
+          <small>Secrets, scholarship, and shadows</small>
+        </button>
+    
+        <button
+          class="mood-option"
+          data-mood="lighthearted"
+          type="button"
+        >
+          <span class="mood-icon">☀</span>
+          <strong>Lighthearted</strong>
+          <small>Fun, uplifting, and easy to enjoy</small>
+        </button>
+    
+      </div>
+    
+      <div
+        class="mood-results-section"
+        id="mood-results-section"
+      >
+    
+        <div class="mood-results-heading">
+    
+          <div>
+            <p class="eyebrow">
+              Curated for you
+            </p>
+    
+            <h3 id="mood-results-title">
+              Choose a Mood Above
+            </h3>
+    
+            <p id="mood-results-description">
+              Your recommendations will appear here.
+            </p>
+          </div>
+    
+          <button
+            class="secondary-button"
+            id="refresh-mood-button"
+            type="button"
+            disabled
+          >
+            ↻ Show Different Books
+          </button>
+    
+        </div>
+    
+        <div
+          class="mood-results-grid"
+          id="mood-results-grid"
+        >
+    
+          <div class="mood-empty-state">
+    
+            <span>☾</span>
+    
+            <h4>Your next story is waiting</h4>
+    
+            <p>
+              Select a mood to receive three
+              curated book recommendations.
+            </p>
+    
+          </div>
+    
+        </div>
+    
+      </div>
+    
+    </section>
+
+      <section class="page" id="profile-page">
+        <div class="page-placeholder">
+          <span>♙</span>
+          <h3>Reading Profile</h3>
+          <p>Your profile and achievements will appear here.</p>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ADD OR EDIT BOOK MODAL -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="book-modal"
+  >
+
+    <div class="modal book-form-modal">
+
+      <button
+        class="modal-close"
+        id="close-modal-button"
+        type="button"
+      >
+        ×
+      </button>
+
+      <p class="eyebrow">
+        Build your library
+      </p>
+
+      <h3 id="book-modal-title">
+        Add a New Book
+      </h3>
+
+      <form id="book-form">
+
+        <input type="hidden" id="book-id">
+
+        <div class="form-grid">
+
+          <div class="form-group form-group-full">
+            <label for="book-title">
+              Book Title
+            </label>
+
+            <input
+              type="text"
+              id="book-title"
+              placeholder="Example: The Hobbit"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="book-author">
+              Author
+            </label>
+
+            <input
+              type="text"
+              id="book-author"
+              placeholder="J.R.R. Tolkien"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="book-genre">
+              Genre
+            </label>
+
+            <select id="book-genre">
+              <option value="Fantasy">Fantasy</option>
+              <option value="Romance">Romance</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Thriller">Thriller</option>
+              <option value="Horror">Horror</option>
+              <option value="Science Fiction">
+                Science Fiction
+              </option>
+              <option value="Historical Fiction">
+                Historical Fiction
+              </option>
+              <option value="Classic">Classic</option>
+              <option value="Dark Academia">
+                Dark Academia
+              </option>
+              <option value="Cozy Fantasy">
+                Cozy Fantasy
+              </option>
+              <option value="Nonfiction">
+                Nonfiction
+              </option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="book-status">
+              Reading Status
+            </label>
+
+            <select id="book-status">
+              <option value="want-to-read">
+                Want to Read
+              </option>
+              <option value="currently-reading">
+                Currently Reading
+              </option>
+              <option value="completed">
+                Completed
+              </option>
+              <option value="paused">
+                Paused
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="book-rating">
+              Rating
+            </label>
+
+            <select id="book-rating">
+              <option value="0">Not Rated</option>
+              <option value="1">1 Star</option>
+              <option value="2">2 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="5">5 Stars</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="book-pages">
+              Total Pages
+            </label>
+
+            <input
+              type="number"
+              id="book-pages"
+              min="1"
+              placeholder="300"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="book-current-page">
+              Current Page
+            </label>
+
+            <input
+              type="number"
+              id="book-current-page"
+              min="0"
+              value="0"
+            >
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="book-cover">
+              Cover Image URL
+            </label>
+
+            <input
+  type="text"
+  id="book-cover"
+  <input
+  type="text"
+  id="book-cover"
+  placeholder="Paste a direct book-cover image link"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+>
+
+<div class="cover-divider">
+  <span>OR</span>
+</div>
+
+<label
+  class="cover-upload-label"
+  for="book-cover-file"
+>
+  Choose a Cover From Your Mac
+</label>
+
+<input
+  type="file"
+  id="book-cover-file"
+  accept="image/jpeg,image/png,image/webp"
+>
+
+<div
+  class="cover-preview hidden"
+  id="cover-preview"
+>
+  <img
+    id="cover-preview-image"
+    alt="Selected book cover preview"
+  >
+
+  <button
+    type="button"
+    class="small-button delete"
+    id="remove-cover-image"
+  >
+    Remove Selected Image
+  </button>
+</div>
+
+<small>
+  You can paste a direct image address or upload
+  a JPG, PNG, or WebP file from your Mac.
+</small>
+          </div>
+
+          <div class="form-group form-group-full">
+
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="book-favorite"
+              >
+
+              Add this book to Favorites
+            </label>
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="cancel-book-button"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Save Book
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- DELETE CONFIRMATION -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="delete-modal"
+  >
+
+    <div class="modal confirmation-modal">
+
+      <p class="eyebrow">
+        Remove from library
+      </p>
+
+      <h3>Delete this book?</h3>
+
+      <p class="modal-description">
+        This book and its saved progress will be permanently removed.
+      </p>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="cancel-delete-button"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="danger-button"
+          id="confirm-delete-button"
+        >
+          Delete Book
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FINISH READING SESSION MODAL -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="finish-session-modal"
+  >
+
+    <div class="modal finish-session-modal">
+
+      <button
+        class="modal-close"
+        id="close-finish-session-button"
+        type="button"
+      >
+        ×
+      </button>
+
+      <p class="eyebrow">
+        Session complete
+      </p>
+
+      <h3>Record Your Progress</h3>
+
+      <p
+        class="modal-description"
+        id="finish-session-book-name"
+      >
+        Enter the page where you stopped reading.
+      </p>
+
+      <form id="finish-session-form">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="session-start-page">
+              Starting Page
+            </label>
+
+            <input
+              type="number"
+              id="session-start-page"
+              readonly
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="session-end-page">
+              Ending Page
+            </label>
+
+            <input
+              type="number"
+              id="session-end-page"
+              min="0"
+              required
+            >
+          </div>
+
+          <div
+  class="form-group form-group-full hidden"
+  id="epub-progress-fields"
+>
+
+  <div class="epub-progress-form-grid">
+
+    <div class="form-group">
+
+      <label for="session-start-progress">
+        Starting Progress
+      </label>
+
+      <input
+        type="text"
+        id="session-start-progress"
+        readonly
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="session-end-progress">
+        Ending Progress
+      </label>
+
+      <input
+        type="text"
+        id="session-end-progress"
+        readonly
+      >
+
+    </div>
+
+  </div>
+
+  <small>
+    EPUB progress is recorded as a percentage because
+    digital page numbers can vary between devices.
+  </small>
+
+</div>
+
+          <div class="form-group form-group-full">
+            <label for="session-note">
+              Optional Note
+            </label>
+
+            <input
+              type="text"
+              id="session-note"
+              placeholder="Example: Finished chapter five"
+            >
+          </div>
+
+        </div>
+
+        <div class="session-reward-preview">
+          <span>Estimated reward</span>
+          <strong id="session-reward-preview">
+            0 pages · 0 XP
+          </strong>
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="cancel-finish-session-button"
+          >
+            Keep Reading
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Save Session
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ADD OR EDIT QUOTE MODAL -->
+
+<div
+class="modal-backdrop hidden"
+id="quote-modal"
+>
+
+<div class="modal quote-form-modal">
+
+  <button
+    class="modal-close"
+    id="close-quote-modal-button"
+    type="button"
+  >
+    ×
+  </button>
+
+  <p class="eyebrow">
+    Preserve a passage
+  </p>
+
+  <h3 id="quote-modal-title">
+    Add a Quote
+  </h3>
+
+  <form id="quote-form">
+
+    <input
+      type="hidden"
+      id="quote-id"
+    >
+
+    <div class="form-grid">
+
+      <div class="form-group form-group-full">
+
+        <label for="quote-text">
+          Quote
+        </label>
+
+        <textarea
+          id="quote-text"
+          rows="6"
+          placeholder="Paste or type the quote here..."
+          required
+        ></textarea>
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="quote-book">
+          Book
+        </label>
+
+        <select
+          id="quote-book"
+          required
+        >
+
+          <option value="">
+            Select a book
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="quote-page">
+          Page Number
+        </label>
+
+        <input
+          type="number"
+          id="quote-page"
+          min="1"
+          placeholder="Optional"
+        >
+
+      </div>
+
+      <div class="form-group form-group-full">
+
+        <label for="quote-tags">
+          Tags
+        </label>
+
+        <input
+          type="text"
+          id="quote-tags"
+          placeholder="Example: courage, friendship, wisdom"
+        >
+
+        <small>
+          Separate multiple tags using commas.
+        </small>
+
+      </div>
+
+      <div class="form-group form-group-full">
+
+        <label class="checkbox-label">
+
+          <input
+            type="checkbox"
+            id="quote-favorite"
+          >
+
+          Add this quote to Favorites
+
+        </label>
+
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancel-quote-button"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="primary-button"
+      >
+        Save Quote
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
+
+</div>
+
+<!-- DELETE QUOTE CONFIRMATION -->
+
+<div
+class="modal-backdrop hidden"
+id="delete-quote-modal"
+>
+
+<div class="modal confirmation-modal">
+
+  <p class="eyebrow">
+    Remove from vault
+  </p>
+
+  <h3>Delete this quote?</h3>
+
+  <p class="modal-description">
+    This quote will be permanently removed
+    from your Quote Vault.
+  </p>
+
+  <div class="form-actions">
+
+    <button
+      type="button"
+      class="secondary-button"
+      id="cancel-delete-quote-button"
+    >
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      class="danger-button"
+      id="confirm-delete-quote-button"
+    >
+      Delete Quote
+    </button>
+
+  </div>
+
+</div>
+
+</div>
+
+<!-- AMBIENCE CONTROL PANEL -->
+
+<div
+  class="modal-backdrop hidden"
+  id="ambience-modal"
+>
+
+  <div class="modal ambience-modal">
+
+    <button
+      class="modal-close"
+      id="close-ambience-button"
+      type="button"
+    >
+      ×
+    </button>
+
+    <div class="ambience-heading">
+
+      <div>
+        <p class="eyebrow">
+          Cozy atmosphere
+        </p>
+
+        <h3>Reading Ambience</h3>
+
+        <p>
+          Mix multiple sounds to create your
+          ideal reading environment.
+        </p>
+      </div>
+
+      <div
+        class="ambience-status"
+        id="ambience-status"
+      >
+        All sounds are quiet
+      </div>
+
+    </div>
+
+    <div class="ambience-master-control">
+
+      <div>
+        <strong>Master Volume</strong>
+
+        <span id="master-volume-value">
+          70%
+        </span>
+      </div>
+
+      <input
+        type="range"
+        id="master-volume"
+        min="0"
+        max="100"
+        value="70"
+      >
+
+    </div>
+ 
+    <div class="ambience-sound-grid">
+
+     
+     <!-- FIREPLACE -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="fireplace"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ♨
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="fireplace"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Fireplace</h4>
+
+<p>
+  A warm fireplace with natural crackling.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="fireplace-volume-value">45%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="fireplace"
+  type="range"
+  min="0"
+  max="100"
+  value="45"
+>
+
+<audio
+  id="fireplace-audio"
+  src="assets/Fire%20Crackling.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- FOREST -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="forest"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ❦
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="forest"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Forest Nature</h4>
+
+<p>
+  Peaceful outdoor sounds from a quiet forest.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="forest-volume-value">40%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="forest"
+  type="range"
+  min="0"
+  max="100"
+  value="40"
+>
+
+<audio
+  id="forest-audio"
+  src="assets/Forest%20Nature.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- LOFI -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="lofi"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ♫
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="lofi"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Lo-fi Beats</h4>
+
+<p>
+  Relaxed instrumental beats for quiet reading.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="lofi-volume-value">35%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="lofi"
+  type="range"
+  min="0"
+  max="100"
+  value="35"
+>
+
+<audio
+  id="lofi-audio"
+  src="assets/Lofi.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- LOFI STUDY -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="lofi-study"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ♪
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="lofi-study"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Lo-fi Study</h4>
+
+<p>
+  A second lo-fi mix for calm concentration.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="lofi-study-volume-value">35%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="lofi-study"
+  type="range"
+  min="0"
+  max="100"
+  value="35"
+>
+
+<audio
+  id="lofi-study-audio"
+  src="assets/Lofi%202.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- OCEAN -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="ocean"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ≋
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="ocean"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Ocean Waves</h4>
+
+<p>
+  Gentle waves for a peaceful coastal atmosphere.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="ocean-volume-value">45%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="ocean"
+  type="range"
+  min="0"
+  max="100"
+  value="45"
+>
+
+<audio
+  id="ocean-audio"
+  src="assets/Ocean%20Waves.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- RAIN AND PIANO -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="rain-piano"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ☂
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="rain-piano"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Rain and Piano</h4>
+
+<p>
+  Natural rainfall combined with soft piano music.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="rain-piano-volume-value">40%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="rain-piano"
+  type="range"
+  min="0"
+  max="100"
+  value="40"
+>
+
+<audio
+  id="rain-piano-audio"
+  src="assets/Rain%20and%20Piano.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+<!-- RAIN AND ZEN -->
+
+<article
+class="ambience-sound-card"
+data-sound-card="rain-zen"
+>
+<div class="ambience-card-top">
+
+  <div class="ambience-sound-icon">
+    ☾
+  </div>
+
+  <button
+    class="ambience-toggle-button"
+    data-sound="rain-zen"
+    type="button"
+  >
+    Play
+  </button>
+
+</div>
+
+<h4>Rain and Zen</h4>
+
+<p>
+  Calming rain with a peaceful meditation atmosphere.
+</p>
+
+<div class="sound-volume-row">
+  <span>Volume</span>
+  <strong id="rain-zen-volume-value">40%</strong>
+</div>
+
+<input
+  class="sound-volume-slider"
+  data-volume-sound="rain-zen"
+  type="range"
+  min="0"
+  max="100"
+  value="40"
+>
+
+<audio
+  id="rain-zen-audio"
+  src="assets/Rain%20and%20Zen.mp3"
+  loop
+  preload="metadata"
+></audio>
+</article>
+
+    </div>
+
+    <div class="ambience-footer">
+
+      <p>
+        Sounds continue playing after this
+        window is closed.
+      </p>
+
+      <button
+        class="danger-button"
+        id="stop-all-sounds-button"
+        type="button"
+      >
+        Stop All Sounds
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+></script>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"
+></script>
+
+<script src="script.js"></script>
+</body>
+</html>
